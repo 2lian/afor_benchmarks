@@ -1,20 +1,57 @@
 [workspace]
-authors = ["Neppel Elian <elian.neppel@posteo.eu>"]
-channels = ["conda-forge"]
+authors = [ "Neppel Elian <elian.neppel@posteo.eu>" ]
+channels = [ "conda-forge" ]
 name = "afor_benchmarks"
-platforms = ["linux-64"]
+platforms = [ "linux-64" ]
 version = "0.1.0"
 
+[pypi-options]
+no-build-isolation = [ "uvloop" ]
+
 [pypi-dependencies]
-afor_benchmarks = {path=".", editable=true}
+afor_benchmarks = { path = ".", editable = true }
+asyncio_for_robotics = { path = "./../asyncio-for-robotics/", editable = false }
+uvloop = { git = "https://github.com/MagicStack/uvloop.git" }
 
 [dependencies]
+setuptools = "<82"
 python = ">=3.12.12,<3.15"
 numpy = ">=2.4.2,<3"
+cython = ">=3.2.4,<4"
+colorama = ">=0.4.6,<0.5"
+
+## # ROS Jazzy ####
+[feature.jazzy]
+channels = [ "https://prefix.dev/robostack-jazzy" ]
+
+[feature.jazzy.dependencies]
+ros-jazzy-ros-core = ">=0.11.0,<0.12"
+ros-jazzy-desktop = ">=0.11.0,<0.12"
+ros-jazzy-rmw-zenoh-cpp = ">=0.2.9,<0.3"
+ros-jazzy-rmw-cyclonedds-cpp = ">=2.2.3,<3"
 
 [feature.jazzy.tasks]
 ros = "python -m afor_benchmarks.ros2"
 aros = "python -m afor_benchmarks.aros"
+
+## # Pyzeros ####
+[feature.pyz.dependencies]
+python = "3.13.*"
+
+# python-freethreading = "3.13.*"
+[feature.pyz.pypi-dependencies]
+pyzeros = { path = "./../pyzeros2/", editable = false }
+
+[feature.pyz.tasks]
+pyz = "python -m afor_benchmarks.pyzeros"
+
+[feature.zenoh.dependencies]
+zenoh = ">=1.7.2,<2"
+python-freethreading = "3.14.*"
+
+# python = "3.14.*"
+[feature.zenoh.pypi-dependencies]
+eclipse-zenoh = ">=1.7.2, <2"
 
 [feature.zenoh.tasks]
 zen = "PYTHON_GIL=0 python -m afor_benchmarks.zen"
@@ -22,26 +59,14 @@ azen = "PYTHON_GIL=0 python -m afor_benchmarks.azen"
 nat = "PYTHON_GIL=0 python -m afor_benchmarks.native"
 
 [activation.env]
-RMW_IMPLEMENTATION="rmw_zenoh_cpp"
-# RMW_IMPLEMENTATION="rmw_cyclonedds_cpp"
+RMW_IMPLEMENTATION = "rmw_zenoh_cpp"
+ROS_DOMAIN_ID = "0"
+ROS_AUTOMATIC_DISCOVERY_RANGE = "LOCALHOST"
+ZENOH_ROUTER_CONFIG_URI = "./router.json5"
+ZENOH_SESSION_CONFIG_URI = "./client.json5"
+ROS_LOCALHOST_ONLY = ""
 
 [environments]
-default = { features = ["jazzy"] }
-zenoh = { features = ["zenoh"] }
-
-[feature.zenoh.dependencies]
-zenoh = ">=1.7.2,<2"
-python-freethreading = ">=3.14.3,<4"
-
-[feature.zenoh.pypi-dependencies]
-eclipse-zenoh = ">=1.7.2, <2"
-
-### ROS Jazzy ####
-[feature.jazzy]
-channels = ["https://prefix.dev/robostack-jazzy"]
-
-[feature.jazzy.dependencies]
-ros-jazzy-ros-core = ">=0.11.0,<0.12"
-ros-jazzy-desktop = ">=0.11.0,<0.12"
-ros-jazzy-rmw-zenoh-cpp = ">=0.2.9,<0.3"
-ros-jazzy-rmw-cyclonedds-cpp = ">=2.2.3,<3"
+default = { features = [ "jazzy" ] }
+zenoh = { features = [ "zenoh" ] }
+pyz = { features = [ "pyz" ] }

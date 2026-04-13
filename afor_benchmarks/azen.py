@@ -19,42 +19,40 @@ class RosNode(MyNode):
         self.fut.set_result(None)
 
     async def w_iter(self):
-        async for msg in self.world_sub.listen_reliable():
+        async for msg in self.world_sub.listen_reliable(queue_size=0):
             self.world_cbk(msg)
 
     async def h_iter(self):
-        async for msg in self.hello_sub.listen_reliable():
+        async for msg in self.hello_sub.listen_reliable(queue_size=0):
             self.hello_cbk(msg)
 
     async def task(self):
-        ses  = afor.auto_session()
-        self.hello_pub = ses.declare_publisher("bench/hello")
-        self.world_pub = ses.declare_publisher("bench/world")
-        self.hello_sub = afor.Sub("bench/hello")
-        self.world_sub = afor.Sub("bench/world")
-        self.fut = asyncio.Future()
-        await asyncio.sleep(1)
-        tasks = [
-                asyncio.create_task(self.w_iter()),
-                asyncio.create_task(self.h_iter()),
-                self.fut,
-            ]
-        await asyncio.sleep(0.1)
-        self.hello_send()
-        await asyncio.wait(
-            tasks,
-            return_when=asyncio.FIRST_COMPLETED
-        )
-        for t in tasks:
-            t.cancel()
-        ses.close()
+        with afor.auto_session() as ses:
+            self.hello_pub = ses.declare_publisher("bench/hello")
+            self.world_pub = ses.declare_publisher("bench/world")
+            self.hello_sub = afor.Sub("bench/hello")
+            self.world_sub = afor.Sub("bench/world")
+            self.fut = asyncio.Future()
+            await asyncio.sleep(1)
+            tasks = [
+                    asyncio.create_task(self.w_iter()),
+                    asyncio.create_task(self.h_iter()),
+                    self.fut,
+                ]
+            await asyncio.sleep(0.1)
+            self.hello_send()
+            await asyncio.wait(
+                tasks,
+                return_when=asyncio.FIRST_COMPLETED
+            )
+            for t in tasks:
+                t.cancel()
 
     def run(self):
         uvloop.run(self.task())
 
 
 if __name__ == "__main__":
-    # afor.set_auto_session(afor.ThreadedSession(executor=MultiThreadedExecutor()))
     n = RosNode()
     n.run()
     # n = RosNode()

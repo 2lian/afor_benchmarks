@@ -7,6 +7,7 @@ from afor_benchmarks.base import MyNode
 class RosNode(MyNode):
     def __init__(self):
         super().__init__()
+        self.finished = False
 
     def world_send(self):
         self.world_pub.put(str(time.perf_counter_ns))
@@ -15,6 +16,7 @@ class RosNode(MyNode):
         self.hello_pub.put(str(time.perf_counter_ns))
 
     def finish(self):
+        self.finished = True
         return
 
     def run(self):
@@ -26,8 +28,8 @@ class RosNode(MyNode):
             self.world_sub = ses.declare_subscriber("bench/world", self.world_cbk)
             time.sleep(1.0)
             self.hello_send()
-            while 1:
-                time.sleep(10)
+            while not self.finished:
+                time.sleep(1)
 
 if __name__ == "__main__":
     # afor.set_auto_session(afor.ThreadedSession(executor=MultiThreadedExecutor()))

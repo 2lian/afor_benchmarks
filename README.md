@@ -5,38 +5,39 @@
 ### Raw
 
 ```
-n_stamps: 99996  n_intervals: 99995  warmup: 5
-Time (s): 7.035199652
-Hz (events/time): 14213.669113   Hz (intervals/time): 14213.526971
-Period mean (s): 7.035551430e-05
-Period std  (s): 4.368965854e-06
-Period var  (s^2): 1.908786264e-11
-Period min/med/max (s): 6.500000000e-05 / 6.946700000e-05 / 3.981420000e-04
-Period p95/p99 (s): 7.607300000e-05 / 8.416424000e-05
-Jitter ref period (s): 7.035551430e-05  (nominal_hz=None)
-Jitter std (s): 4.368965854e-06
-Jitter p50/p95/p99/max |e| (s): 1.349514296e-06 / 5.717485704e-06 / 1.380872570e-05 / 3.277864857e-04
-Jitter peak-to-peak (s): 3.331420000e-04
-Coeff. of variation (std/mean): 6.209841e-02
-MultiThreadedExecutor
+Bench Samples: 431_000  warmup: 1_000
+Bench Time (s): 29.915
+
+Hz (messages/sec): 14_407.51
+Half trip duration (ns): 69_408.4  ±  4_111.0
+--- Details ---
+HDT var  (ns^2): 16_900_487.6
+HDT min/med/max (ns): 60_260.0 / 68_706.0 / 398_084.0
+HDT p95/p99 (ns): 73_959.0 / 84_788.0
+Jitter ref HDT (ns): 69_408.4  (nominal_hz=None)
+Jitter std (ns): 0.0
+Jitter p50/p95/p99/max |e| (ns): 1_375.4035833029732 / 5_222.596416697021 / 15_379.616416697043 / 328_675.596416697
+Jitter peak-to-peak (ns): 337_823.99999999994
+Coeff. of variation (std/mean): 5.922943e-02
 ```
 
 ### Afor
 
 ```
-n_stamps: 99996  n_intervals: 99995  warmup: 5
-Time (s): 13.646317555
-Hz (events/time): 7327.691122   Hz (intervals/time): 7327.617842
-Period mean (s): 1.364699990e-04
-Period std  (s): 1.622168981e-05
-Period var  (s^2): 2.631432204e-10
-Period min/med/max (s): 7.713500000e-05 / 1.333610000e-04 / 1.038393000e-03
-Period p95/p99 (s): 1.563260000e-04 / 2.013375800e-04
-Jitter ref period (s): 1.364699990e-04  (nominal_hz=None)
-Jitter std (s): 1.622168981e-05
-Jitter p50/p95/p99/max |e| (s): 4.474999050e-06 / 2.005200095e-05 / 6.486758095e-05 / 9.019230010e-04
-Jitter peak-to-peak (s): 9.612580000e-04
-Coeff. of variation (std/mean): 1.188663e-01
+Bench Samples: 228_000  warmup: 1_000
+Bench Time (s): 29.814
+
+Hz (messages/sec): 7_647.51
+Half trip duration (ns): 130_762.0  ±  17_568.0
+--- Details ---
+HDT var  (ns^2): 308_633_065.7
+HDT min/med/max (ns): 77_942.0 / 126_852.0 / 1_149_731.0
+HDT p95/p99 (ns): 147_816.1 / 222_831.6
+Jitter ref HDT (ns): 130_762.0  (nominal_hz=None)
+Jitter std (ns): 0.0
+Jitter p50/p95/p99/max |e| (ns): 5_456.036982618367 / 17_156.063017381617 / 92_069.56301738133 / 1_018_968.9630173816
+Jitter peak-to-peak (ns): 1_071_789.0
+Coeff. of variation (std/mean): 1.343506e-01
 ```
 
 ## Multi Threaded Executor
@@ -44,109 +45,155 @@ Coeff. of variation (std/mean): 1.188663e-01
 ### Raw
 
 ```
-n_stamps: 99996  n_intervals: 99995  warmup: 5
-Time (s): 12.526025611
-Hz (events/time): 7983.058881   Hz (intervals/time): 7982.979047
-Period mean (s): 1.252665194e-04
-Period std  (s): 1.266163370e-05
-Period var  (s^2): 1.603169681e-10
-Period min/med/max (s): 7.600800000e-05 / 1.231770000e-04 / 1.265957000e-03
-Period p95/p99 (s): 1.402186000e-04 / 1.590253000e-04
-Jitter ref period (s): 1.252665194e-04  (nominal_hz=None)
-Jitter std (s): 1.266163370e-05
-Jitter p50/p95/p99/max |e| (s): 3.670519436e-06 / 1.543380777e-05 / 3.666456290e-05 / 1.140690481e-03
-Jitter peak-to-peak (s): 1.189949000e-03
-Coeff. of variation (std/mean): 1.010776e-01
+Bench Samples: 319_000  warmup: 1_000
+Bench Time (s): 29.873
+
+Hz (messages/sec): 10_678.48
+Half trip duration (ns): 93_646.5  ±  74_863.3
+--- Details ---
+HDT var  (ns^2): 5_604_513_349.8
+HDT min/med/max (ns): 12_600.0 / 125_673.0 / 3_915_315.0
+HDT p95/p99 (ns): 202_249.2 / 263_780.1
+Jitter ref HDT (ns): 93_646.5  (nominal_hz=None)
+Jitter std (ns): 0.0
+Jitter p50/p95/p99/max |e| (ns): 69_299.53841861572 / 108_602.66158138422 / 170_133.52158138435 / 3_821_668.4615813843
+Jitter peak-to-peak (ns): 3_902_714.9999999995
+Coeff. of variation (std/mean): 7.994241e-01
 ```
 
 ### Afor
 
 ```
-n_stamps: 99996  n_intervals: 99995  warmup: 5
-Time (s): 21.753155935
-Hz (events/time): 4596.850236   Hz (intervals/time): 4596.804266
-Period mean (s): 2.175424365e-04
-Period std  (s): 4.277669090e-05
-Period var  (s^2): 1.829845285e-09
-Period min/med/max (s): 9.528900000e-05 / 2.061990000e-04 / 1.156055000e-03
-Period p95/p99 (s): 3.085166000e-04 / 3.679567800e-04
-Jitter ref period (s): 2.175424365e-04  (nominal_hz=None)
-Jitter std (s): 4.277669090e-05
-Jitter p50/p95/p99/max |e| (s): 1.826343647e-05 / 1.013194746e-04 / 1.504143435e-04 / 9.385125635e-04
-Jitter peak-to-peak (s): 1.060766000e-03
-Coeff. of variation (std/mean): 1.966361e-01
+Bench Samples: 135_000  warmup: 1_000
+Bench Time (s): 29.615
+
+Hz (messages/sec): 4_558.52
+Half trip duration (ns): 219_371.0  ±  46_442.7
+--- Details ---
+HDT var  (ns^2): 2_156_926_897.5
+HDT min/med/max (ns): 91_505.0 / 207_208.0 / 841_269.0
+HDT p95/p99 (ns): 313_329.3 / 375_732.0
+Jitter ref HDT (ns): 219_371.0  (nominal_hz=None)
+Jitter std (ns): 0.0
+Jitter p50/p95/p99/max |e| (ns): 22_097.04547441094 / 107_095.14547441094 / 156_360.95452558858 / 621_897.954525589
+Jitter peak-to-peak (ns): 749_764.0
+Coeff. of variation (std/mean): 2.117086e-01
 ```
 
-## Zenoh
+## Zenoh (no gil)
 
 ### Raw
 
 ```
-n_stamps: 98001  n_intervals: 98000  warmup: 1000
-Time (s): 0.288994810
-Hz (events/time): 339109.896126   Hz (intervals/time): 339106.435856
-Period mean (s): 2.948926633e-06
-Period std  (s): 2.152704458e-06
-Period var  (s^2): 4.634136482e-12
-Period min/med/max (s): 1.443000000e-06 / 2.651000000e-06 / 1.827070000e-04
-Period p95/p99 (s): 5.148000000e-06 / 8.522010000e-06
-Jitter ref period (s): 2.948926633e-06  (nominal_hz=None)
-Jitter std (s): 2.152704458e-06
-Jitter p50/p95/p99/max |e| (s): 3.309266327e-07 / 2.199073367e-06 / 5.573083367e-06 / 1.797580734e-04
-Jitter peak-to-peak (s): 1.812640000e-04
-Coeff. of variation (std/mean): 7.299959e-01
+Bench Samples: 11_920_000  warmup: 1_000
+Bench Time (s): 29.989
+
+Hz (messages/sec): 397_481.29
+Half trip duration (ns): 2_515.8  ±  17_448.3
+--- Details ---
+HDT var  (ns^2): 304_442_657.1
+HDT min/med/max (ns): 1_123.0 / 2_359.0 / 26_805_917.0
+HDT p95/p99 (ns): 3_195.0 / 4_619.0
+Jitter ref HDT (ns): 2_515.8  (nominal_hz=None)
+Jitter std (ns): 0.0
+Jitter p50/p95/p99/max |e| (ns): 195.84188824176925 / 680.1581117582309 / 2_103.158111758231 / 26_803_401.15811176
+Jitter peak-to-peak (ns): 26_804_794.0
+Coeff. of variation (std/mean): 6.935366e+00
 ```
 
 ### Afor
 
 ```
-n_stamps: 99996  n_intervals: 99995  warmup: 5
-Time (s): 1.053806846
-Hz (events/time): 94890.254680   Hz (intervals/time): 94889.305739
-Period mean (s): 1.053859539e-05
-Period std  (s): 4.033499621e-06
-Period var  (s^2): 1.626911919e-11
-Period min/med/max (s): 7.682000000e-06 / 1.055500000e-05 / 3.260950000e-04
-Period p95/p99 (s): 1.231000000e-05 / 1.418718000e-05
-Jitter ref period (s): 1.053859539e-05  (nominal_hz=None)
-Jitter std (s): 4.033499621e-06
-Jitter p50/p95/p99/max |e| (s): 1.134404610e-06 / 2.035404610e-06 / 3.648584610e-06 / 3.155564046e-04
-Jitter peak-to-peak (s): 3.184130000e-04
-Coeff. of variation (std/mean): 3.827360e-01
+Bench Samples: 4_067_000  warmup: 1_000
+Bench Time (s): 29.982
+
+Hz (messages/sec): 135_649.42
+Half trip duration (ns): 7_371.9  ±  9_809.2
+--- Details ---
+HDT var  (ns^2): 96_220_913.2
+HDT min/med/max (ns): 6_102.0 / 7_038.0 / 9_748_800.0
+HDT p95/p99 (ns): 8_687.0 / 11_220.0
+Jitter ref HDT (ns): 7_371.9  (nominal_hz=None)
+Jitter std (ns): 0.0
+Jitter p50/p95/p99/max |e| (ns): 415.9466097729545 / 1_315.0533902270456 / 3_848.053390227045 / 9_741_428.053390227
+Jitter peak-to-peak (ns): 9_742_698.000000002
+Coeff. of variation (std/mean): 1.330615e+00
 ```
 
-### Afor No GIL
+### Afor (with gil)
 
 ```
-n_stamps: 99996  n_intervals: 99995  warmup: 5
-Time (s): 0.917433698
-Hz (events/time): 108995.342353   Hz (intervals/time): 108994.252356
-Period mean (s): 9.174795720e-06
-Period std  (s): 4.869909708e-06
-Period var  (s^2): 2.371602057e-11
-Period min/med/max (s): 6.525000000e-06 / 8.739000000e-06 / 4.254350000e-04
-Period p95/p99 (s): 1.173100000e-05 / 1.301018000e-05
-Jitter ref period (s): 9.174795720e-06  (nominal_hz=None)
-Jitter std (s): 4.869909708e-06
-Jitter p50/p95/p99/max |e| (s): 6.597957198e-07 / 2.556204280e-06 / 3.835384280e-06 / 4.162602043e-04
-Jitter peak-to-peak (s): 4.189100000e-04
-Coeff. of variation (std/mean): 5.307922e-01
+Bench Samples: 3_856_000  warmup: 1_000
+Bench Time (s): 29.986
+
+Hz (messages/sec): 128_595.11
+Half trip duration (ns): 7_776.3  ±  9_070.6
+--- Details ---
+HDT var  (ns^2): 82_276_495.9
+HDT min/med/max (ns): 6_184.0 / 7_336.0 / 8_093_081.0
+HDT p95/p99 (ns): 9_629.0 / 12_095.0
+Jitter ref HDT (ns): 7_776.3  (nominal_hz=None)
+Jitter std (ns): 0.0
+Jitter p50/p95/p99/max |e| (ns): 576.3476707333182 / 1_852.6523292666827 / 4_318.6523292666825 / 8_085_304.652329267
+Jitter peak-to-peak (ns): 8_086_897.000000001
+Coeff. of variation (std/mean): 1.166440e+00
 ```
 
 # Native
 
 ```
-n_stamps: 99996  n_intervals: 99995  warmup: 5
-Time (s): 0.365533146
-Hz (events/time): 273562.058856   Hz (intervals/time): 273559.323126
-Period mean (s): 3.655514236e-06
-Period std  (s): 1.540769261e-06
-Period var  (s^2): 2.373969916e-12
-Period min/med/max (s): 3.042000000e-06 / 3.566000000e-06 / 2.448080000e-04
-Period p95/p99 (s): 3.838000000e-06 / 6.083000000e-06
-Jitter ref period (s): 3.655514236e-06  (nominal_hz=None)
-Jitter std (s): 1.540769261e-06
-Jitter p50/p95/p99/max |e| (s): 1.105142357e-07 / 4.585142357e-07 / 2.427485764e-06 / 2.411524858e-04
-Jitter peak-to-peak (s): 2.417660000e-04
-Coeff. of variation (std/mean): 4.214918e-01
+Bench Samples: 13_648_000  warmup: 1_000
+Bench Time (s): 29.995
+
+Hz (messages/sec): 455_015.66
+Half trip duration (ns): 2_197.7  ±  18_188.7
+--- Details ---
+HDT var  (ns^2): 330_827_623.3
+HDT min/med/max (ns): 1_850.0 / 2_148.0 / 28_138_488.0
+HDT p95/p99 (ns): 2_273.0 / 3_155.0
+Jitter ref HDT (ns): 2_197.7  (nominal_hz=None)
+Jitter std (ns): 0.0
+Jitter p50/p95/p99/max |e| (ns): 57.72670396590754 / 158.72670396590752 / 957.2732960340925 / 28_136_290.273296032
+Jitter peak-to-peak (ns): 28_136_638.0
+Coeff. of variation (std/mean): 8.276128e+00
+```
+
+# PyZeROS
+
+## Cydr serde
+
+```
+Bench Samples: 2_364_000  warmup: 1_000
+Bench Time (s): 29.979
+
+Hz (messages/sec): 78_855.13
+Half trip duration (ns): 12_681.5  ±  2_979.8
+--- Details ---
+HDT var  (ns^2): 8_879_112.2
+HDT min/med/max (ns): 10_416.0 / 12_364.0 / 473_770.0
+HDT p95/p99 (ns): 14_794.0 / 16_872.0
+Jitter ref HDT (ns): 12_681.5  (nominal_hz=None)
+Jitter std (ns): 0.0
+Jitter p50/p95/p99/max |e| (ns): 496.48867871771563 / 2_113.511321282285 / 4_190.511321282285 / 461_088.51132128225
+Jitter peak-to-peak (ns): 463_353.99999999994
+Coeff. of variation (std/mean): 2.349711e-01
+```
+
+## Cyclone serde
+
+```
+Bench Samples: 1_472_000  warmup: 1_000
+Bench Time (s): 29.966
+
+Hz (messages/sec): 49_123.08
+Half trip duration (ns): 20_357.0  ±  4_274.0
+--- Details ---
+HDT var  (ns^2): 18_267_108.4
+HDT min/med/max (ns): 15_954.0 / 19_907.0 / 1_290_750.0
+HDT p95/p99 (ns): 22_948.0 / 26_561.0
+Jitter ref HDT (ns): 20_357.0  (nominal_hz=None)
+Jitter std (ns): 0.0
+Jitter p50/p95/p99/max |e| (ns): 1_069.9569266011738 / 2_921.956926601172 / 6_203.956926601172 / 1_270_392.9569266012
+Jitter peak-to-peak (ns): 1_274_796.0
+Coeff. of variation (std/mean): 2.099521e-01
 ```

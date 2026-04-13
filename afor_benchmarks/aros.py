@@ -39,7 +39,9 @@ class RosNode(MyNode):
         async for msg in self.hello_sub.listen_reliable():
             self.hello_cbk(msg)
 
+    @afor.scoped
     async def task(self):
+        tg = afor.Scope.current().task_group
         with afor.auto_session().lock() as node:
             self.hello_pub = node.create_publisher(**TOPIC_HELLO.as_kwarg())
             self.world_pub = node.create_publisher(**TOPIC_WORLD.as_kwarg())
@@ -47,28 +49,32 @@ class RosNode(MyNode):
             self.world_sub = afor.Sub(**TOPIC_WORLD.as_kwarg())
         self.fut = asyncio.Future()
         tasks = [
-            asyncio.create_task(self.w_iter()),
-            asyncio.create_task(self.h_iter()),
+            tg.create_task(self.w_iter()),
+            tg.create_task(self.h_iter()),
             self.fut,
         ]
         await asyncio.sleep(0.1)
         self.hello_send()
         await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
-        for t in tasks:
-            t.cancel()
 
     def run(self):
         uvloop.run(self.task())
 
 
 if __name__ == "__main__":
-    rclpy.init()
-    # afor.set_auto_session(AsyncioSession())
-    # afor.set_auto_session(afor.SynchronousSession())
-    afor.set_auto_session(afor.ThreadedSession(executor=SingleThreadedExecutor()))
-    # afor.set_auto_session(afor.ThreadedSession(executor=MultiThreadedExecutor()))
-    n = RosNode()
-    n.run()
-    # n = RosNode()
-    # n.run()
-    rclpy.shutdown()
+    with afor.auto_context(): # useless, just to start rclpy
+        for CASE in range(2):
+            if CASE == 0:
+                session = afor.ThreadedSession(executor=SingleThreadedExecutor())
+                print("ThreadedSession/SingleThreadedExecutor")
+            elif CASE == 1:
+                session = afor.ThreadedSession(executor=MultiThreadedExecutor())
+                print("ThreadedSession/MultiThreadedExecutor")
+            # elif CASE == 2:
+            #     session = afor.SynchronousSession()
+            #     print("SynchronousSession")
+            else:
+                raise
+            with afor.session_context(session):
+                n = RosNode()
+                n.run()
