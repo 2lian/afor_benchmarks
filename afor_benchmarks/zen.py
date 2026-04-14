@@ -2,7 +2,7 @@ import time
 
 import asyncio_for_robotics.zenoh as afor
 
-from afor_benchmarks.base import MyNode
+from afor_benchmarks.base import MyNode, save_result
 
 class RosNode(MyNode):
     def __init__(self):
@@ -32,9 +32,9 @@ class RosNode(MyNode):
                 time.sleep(1)
 
 if __name__ == "__main__":
-    # afor.set_auto_session(afor.ThreadedSession(executor=MultiThreadedExecutor()))
+    name = "Zenoh"
+    print(name)
     n = RosNode()
     n.run()
-    # n = RosNode()
-    # n.run()
+    save_result(name, n.result_data)
 

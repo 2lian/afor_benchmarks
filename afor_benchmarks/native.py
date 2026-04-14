@@ -5,7 +5,7 @@ from abc import ABC, abstractmethod
 import asyncio_for_robotics as afor
 import uvloop
 
-from afor_benchmarks.base import MyNode
+from afor_benchmarks.base import MyNode, save_result
 
 # from .async_executor import AsyncioSession
 
@@ -50,6 +50,9 @@ class RosNode(MyNode):
 
 
 if __name__ == "__main__":
+    name = "Asyncio\n(lower bound)"
+    print(name)
     n = RosNode()
     n.run()
+    save_result(name, n.result_data)
 

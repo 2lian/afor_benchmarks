@@ -1,22 +1,34 @@
+import json
 import time
 from colorama import Fore
 from abc import ABC, abstractmethod
+from pathlib import Path
 
 import numpy as np
 
-BENCH_TIME = 5
+BENCH_TIME = 30
 BENCH_TIME = int(BENCH_TIME * 1e9)
+
+RESULTS_FILE = Path(__file__).parent.parent / "results.json"
+
+
+def save_result(name: str, data: dict):
+    """Merge one benchmark result into the shared results.json."""
+    if RESULTS_FILE.exists():
+        with open(RESULTS_FILE) as f:
+            all_results = json.load(f)
+    else:
+        all_results = {}
+    all_results[name] = data
+    with open(RESULTS_FILE, "w") as f:
+        json.dump(all_results, f, indent=2)
 
 
 class MyNode(ABC):
     def __init__(self):
-        # super().__init__("bench")
-        # self.hello_pub = self.create_publisher(**TOPIC_HELLO.as_kwarg())
-        # self.world_pub = self.create_publisher(**TOPIC_WORLD.as_kwarg())
-        # self.hello_sub = self.create_subscription(**TOPIC_HELLO.as_kwarg())
-        # self.world_pub = self.create_subscription(**TOPIC_WORLD.as_kwarg())
         self.stamps = []
         self.count = 0
+        self.result_data = {}
 
     @abstractmethod
     def world_send(self): ...
@@ -30,28 +42,18 @@ class MyNode(ABC):
     @abstractmethod
     def run(self, *args, **kwargs): ...
 
-    def results(self, warmup: int = 1000, nominal_hz: float | None = None) -> None:
+    def results(self, warmup: int = 1000, nominal_hz: float | None = None) -> dict:
 
         stamps = np.asarray(self.stamps[warmup:-warmup], dtype=np.int64)
         if stamps.size < warmup * 2:
             print(f"Not enough stamps after warmup={warmup}: n={stamps.size}")
-            return
+            return {}
 
         # Total duration (s)
         total_s = (stamps[-1] - stamps[0]) / 1e9
 
         # Inter-arrival / period sequence (s)
         periods_s = np.diff(stamps) / 1e9  # length = n-1
-
-        ns = np.diff(stamps)
-        # fig = go.Figure(
-        #     go.Histogram(
-        #         # x=ns,
-        #         x=(ns)[ns<(min(ns)+30_000)],
-        #         nbinsx=10000,
-        #     )
-        # )
-        # fig.show()
 
         mean_T = periods_s.mean()
         std_T = periods_s.std(ddof=1) if periods_s.size > 1 else 0.0
@@ -94,6 +96,27 @@ class MyNode(ABC):
         print(
             f"Coeff. of variation (std/mean): {(std_T / mean_T) if mean_T > 0 else np.nan:.6e}"
         )
+
+        self.result_data = {
+            "stamps_ns": stamps.tolist(),
+            "bench_samples": int(stamps.size),
+            "bench_time_s": float(total_s),
+            "hz": float(hz_from_total_events),
+            "mean_ns": float(mean_T * 1e9),
+            "std_ns": float(std_T * 1e9),
+            "var_ns2": float(var_T),
+            "min_ns": float(p[0] * 1e9),
+            "p01_ns": float(p[1] * 1e9),
+            "p05_ns": float(p[2] * 1e9),
+            "med_ns": float(p[3] * 1e9),
+            "p95_ns": float(p[4] * 1e9),
+            "p99_ns": float(p[5] * 1e9),
+            "max_ns": float(p[6] * 1e9),
+            "jitter_std_ns": float(jitter_s.std(ddof=1) * 1e9 if jitter_s.size > 1 else 0.0),
+            "jitter_p2p_ns": float((periods_s.max() - periods_s.min()) * 1e9),
+            "cv": float((std_T / mean_T) if mean_T > 0 else np.nan),
+        }
+        return self.result_data
 
     def world_cbk(self, msg):
         # print("w")

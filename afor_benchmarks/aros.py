@@ -10,7 +10,7 @@ from rclpy.node import Node
 from rclpy.task import Future, Task
 from std_msgs.msg import Int64, String
 
-from afor_benchmarks.base import MyNode
+from afor_benchmarks.base import MyNode, save_result
 
 # from .async_executor import AsyncioSession
 
@@ -66,15 +66,14 @@ if __name__ == "__main__":
         for CASE in range(2):
             if CASE == 0:
                 session = afor.ThreadedSession(executor=SingleThreadedExecutor())
-                print("ThreadedSession/SingleThreadedExecutor")
+                name = "afor (STE)"
             elif CASE == 1:
                 session = afor.ThreadedSession(executor=MultiThreadedExecutor())
-                print("ThreadedSession/MultiThreadedExecutor")
-            # elif CASE == 2:
-            #     session = afor.SynchronousSession()
-            #     print("SynchronousSession")
+                name = "afor (MTE)"
             else:
                 raise
+            print(name)
             with afor.session_context(session):
                 n = RosNode()
                 n.run()
+            save_result(name, n.result_data)

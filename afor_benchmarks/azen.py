@@ -3,7 +3,7 @@ import uvloop
 
 import asyncio_for_robotics.zenoh as afor
 
-from afor_benchmarks.base import MyNode
+from afor_benchmarks.base import MyNode, save_result
 
 class RosNode(MyNode):
     def __init__(self):
@@ -53,7 +53,8 @@ class RosNode(MyNode):
 
 
 if __name__ == "__main__":
+    name = "afor + Zenoh"
+    print(name)
     n = RosNode()
     n.run()
-    # n = RosNode()
-    # n.run()
+    save_result(name, n.result_data)

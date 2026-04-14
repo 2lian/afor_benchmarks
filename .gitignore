@@ -208,3 +208,8 @@ __marimo__/
 # pixi environments
 .pixi/*
 !.pixi/config.toml
+
+# Benchmark outputs
+results.json
+box_plot.png
+histogram.png

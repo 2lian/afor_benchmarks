@@ -7,7 +7,7 @@ import ros2_pyterfaces.cydr.all_msgs as cydr_msgs
 import uvloop
 from pyzeros.utils import TopicInfo
 
-from afor_benchmarks.base import MyNode
+from afor_benchmarks.base import MyNode, save_result
 
 TOPIC_HELLO = TopicInfo(msg_type=cydr_msgs.String, topic="bench/hello_ros")
 TOPIC_WORLD = TopicInfo(msg_type=cydr_msgs.String, topic="bench/world_ros")
@@ -62,12 +62,14 @@ if __name__ == "__main__":
         if CASE == 0:
             TOPIC_HELLO = TopicInfo(msg_type=cydr_msgs.String, topic="bench/hello_ros")
             TOPIC_WORLD = TopicInfo(msg_type=cydr_msgs.String, topic="bench/world_ros")
-            print("CYDR")
+            name = "PyZeROS"
         elif CASE == 1:
             TOPIC_HELLO = TopicInfo(msg_type=cyclone_msgs.String, topic="bench/hello_ros")
             TOPIC_WORLD = TopicInfo(msg_type=cyclone_msgs.String, topic="bench/world_ros")
-            print("Cyclone")
+            name = "PyZeROS\n(CycloneIDL)"
         else:
             raise
+        print(name)
         n = Bencher()
         n.run()
+        save_result(name, n.result_data)

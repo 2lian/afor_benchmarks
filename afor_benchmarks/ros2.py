@@ -11,7 +11,7 @@ from rclpy.task import Future, Task
 from std_msgs.msg import Int64, String
 import uvloop
 
-from afor_benchmarks.base import MyNode
+from afor_benchmarks.base import MyNode, save_result
 
 # from .async_executor import AsyncioSession, AsyncioExecutor
 
@@ -50,19 +50,18 @@ class RosNode(MyNode):
 
 if __name__ == "__main__":
     rclpy.init()
-    print("SingleThreadedExecutor")
-    n = RosNode()
-    n.run(SingleThreadedExecutor())
-    n.n.destroy_node()
-    print("MultiThreadedExecutor")
-    n = RosNode()
-    n.run(MultiThreadedExecutor())
-    n.n.destroy_node()
-    # print("AsyncioExecutor")
-    # loop = asyncio.new_event_loop()
-    # n = RosNode()
-    # exec = AsyncioExecutor(loop)
-    # exec.add_node(n.n)
-    # n.hello_send()
-    # loop.run_forever()
+    for CASE in range(2):
+        if CASE == 0:
+            executor = SingleThreadedExecutor()
+            name = "ROS 2 (STE)"
+        elif CASE == 1:
+            executor = MultiThreadedExecutor()
+            name = "ROS 2 (MTE)"
+        else:
+            raise
+        print(name)
+        n = RosNode()
+        n.run(executor)
+        save_result(name, n.result_data)
+        n.n.destroy_node()
     rclpy.shutdown()

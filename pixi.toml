@@ -34,6 +34,14 @@ ros-jazzy-rmw-cyclonedds-cpp = ">=2.2.3,<3"
 ros = "python -m afor_benchmarks.ros2"
 aros = "python -m afor_benchmarks.aros"
 
+## # Plotting ####
+[feature.plot.dependencies]
+matplotlib = ">=3.10,<4"
+
+[feature.plot.tasks]
+plot-box = "python -m afor_benchmarks.plot_box"
+plot-hist = "python -m afor_benchmarks.plot_hist"
+
 ## # Pyzeros ####
 [feature.pyz.dependencies]
 python = "3.13.*"
@@ -70,3 +78,4 @@ ROS_LOCALHOST_ONLY = ""
 default = { features = [ "jazzy" ] }
 zenoh = { features = [ "zenoh" ] }
 pyz = { features = [ "pyz" ] }
+plot = { features = [ "plot" ] }
