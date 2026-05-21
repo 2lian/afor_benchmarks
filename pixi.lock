@@ -1096,8 +1096,8 @@ packages:
   timestamp: 1753274588181
 - pypi: ../asyncio-for-robotics
   name: asyncio-for-robotics
-  version: 1.4.0a5
-  sha256: 81f7f5fb4d57ad4448dbfd066f4bb16cc0feeeb3df92a305f7a4bd35bda9a02e
+  version: 1.4.0a6
+  sha256: 52ce18b87986bcd9c26de02a5e58425d7efb89ac52a0445340e87128e03b7abb
   requires_dist:
   - typing-extensions>=4.0 ; python_full_version < '3.11'
   - async-timeout ; python_full_version < '3.11'
@@ -5748,9 +5748,9 @@ packages:
 - pypi: ../pyzeros2
   name: pyzeros
   version: 0.1.0
-  sha256: 1f8b2a02c4860a908804f26e2c4e373cb1b2ba9495ca17793e63932488db1931
+  sha256: 5f9021fdbbb52fcdf4784643a7d8b4e04af6e333cb893f6d7e220e1888bcbacb
   requires_dist:
-  - asyncio-for-robotics==1.4.0a5
+  - asyncio-for-robotics==1.4.0a6
   - cyclonedds-idl>=0.1,<0.2
   - cydr>=0.1.4,<0.2
   - eclipse-zenoh

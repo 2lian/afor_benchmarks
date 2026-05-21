@@ -66,10 +66,10 @@ if __name__ == "__main__":
         for CASE in range(2):
             if CASE == 0:
                 session = afor.ThreadedSession(executor=SingleThreadedExecutor())
-                name = "afor (STE)"
+                name = "afor + \nROS 2 (STE)"
             elif CASE == 1:
                 session = afor.ThreadedSession(executor=MultiThreadedExecutor())
-                name = "afor (MTE)"
+                name = "afor + \nROS 2 (MTE)"
             else:
                 raise
             print(name)
