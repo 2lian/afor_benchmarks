@@ -1,5 +1,29 @@
 # ROS
 
+## Summary table
+
+Print the median and standard deviation of every result in `results.json`:
+
+```
+pixi run summary
+```
+
+`run_all.bash` runs Zenoh twice on CPython 3.14t: once with the GIL that
+`eclipse-zenoh` 1.9.0 enables at import time, and once with `PYTHON_GIL=0`.
+The latter is labeled experimental because the extension has not declared
+free-threading support. Each benchmark verifies the actual runtime GIL state
+before recording its result.
+
+PyZeros is compared on regular CPython 3.14 and on CPython 3.14t with
+`PYTHON_GIL=0`. Its free-threaded run is experimental for the same reason as
+the direct Zenoh benchmarks.
+
+ROS free-threading is not included yet. RoboStack's Lyrical `rclpy` packages
+are built for the regular CPython 3.14 ABI (`cp314`), not the free-threaded
+ABI (`cp314t`); Jazzy packages target regular CPython 3.12. A valid ROS
+free-threaded comparison therefore requires RoboStack/ROS binary packages
+built for `cp314t`, not just `PYTHON_GIL=0`.
+
 ## Single Threaded Exec
 
 ### Raw

@@ -7,22 +7,24 @@ import ros2_pyterfaces.cydr.all_msgs as cydr_msgs
 import uvloop
 from pyzeros.utils import TopicInfo
 
-from afor_benchmarks.base import MyNode, save_result
+from afor_benchmarks.base import MyNode, gil_label, save_result
+from afor_benchmarks.payload import make_joint_state
 
-TOPIC_HELLO = TopicInfo(msg_type=cydr_msgs.String, topic="bench/hello_ros")
-TOPIC_WORLD = TopicInfo(msg_type=cydr_msgs.String, topic="bench/world_ros")
-cydr_msgs.String.brew()
+TOPIC_HELLO = TopicInfo(msg_type=cydr_msgs.JointState, topic="bench/hello_ros")
+TOPIC_WORLD = TopicInfo(msg_type=cydr_msgs.JointState, topic="bench/world_ros")
+cydr_msgs.JointState.brew()
 
 
 class Bencher(MyNode):
     def __init__(self):
         super().__init__()
+        self.message = make_joint_state(TOPIC_HELLO.msg_type)
 
     def world_send(self):
-        self.world_pub.publish(TOPIC_HELLO.msg_type())
+        self.world_pub.publish(self.message)
 
     def hello_send(self):
-        self.hello_pub.publish(TOPIC_WORLD.msg_type())
+        self.hello_pub.publish(self.message)
 
     def finish(self):
         self.fut.set_result(None)
@@ -58,15 +60,16 @@ class Bencher(MyNode):
 
 
 if __name__ == "__main__":
+    runtime = gil_label()
     for CASE in range(2):
         if CASE == 0:
-            TOPIC_HELLO = TopicInfo(msg_type=cydr_msgs.String, topic="bench/hello_ros")
-            TOPIC_WORLD = TopicInfo(msg_type=cydr_msgs.String, topic="bench/world_ros")
-            name = "PyZeROS"
+            TOPIC_HELLO = TopicInfo(msg_type=cydr_msgs.JointState, topic="bench/hello_ros")
+            TOPIC_WORLD = TopicInfo(msg_type=cydr_msgs.JointState, topic="bench/world_ros")
+            name = f"PyZeROS\n(Cydr, {runtime})"
         elif CASE == 1:
-            TOPIC_HELLO = TopicInfo(msg_type=cyclone_msgs.String, topic="bench/hello_ros")
-            TOPIC_WORLD = TopicInfo(msg_type=cyclone_msgs.String, topic="bench/world_ros")
-            name = "PyZeROS\n(CycloneIDL)"
+            TOPIC_HELLO = TopicInfo(msg_type=cyclone_msgs.JointState, topic="bench/hello_ros")
+            TOPIC_WORLD = TopicInfo(msg_type=cyclone_msgs.JointState, topic="bench/world_ros")
+            name = f"PyZeROS\n(CycloneIDL, {runtime})"
         else:
             raise
         print(name)

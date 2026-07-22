@@ -3,28 +3,31 @@ import uvloop
 
 import asyncio_for_robotics.zenoh as afor
 
-from afor_benchmarks.base import MyNode, save_result
+from afor_benchmarks.base import MyNode, gil_label, save_result
+from afor_benchmarks.payload import deserialize_joint_state, serialize_joint_state
 
 class RosNode(MyNode):
     def __init__(self):
         super().__init__()
 
     def world_send(self):
-        self.world_pub.put("")
+        self.world_pub.put(serialize_joint_state())
 
     def hello_send(self):
-        self.hello_pub.put("")
+        self.hello_pub.put(serialize_joint_state())
 
     def finish(self):
         self.fut.set_result(None)
 
     async def w_iter(self):
-        async for msg in self.world_sub.listen_reliable(queue_size=0):
-            self.world_cbk(msg)
+        async for sample in self.world_sub.listen_reliable(queue_size=0):
+            deserialize_joint_state(sample.payload.to_bytes())
+            self.world_cbk(sample)
 
     async def h_iter(self):
-        async for msg in self.hello_sub.listen_reliable(queue_size=0):
-            self.hello_cbk(msg)
+        async for sample in self.hello_sub.listen_reliable(queue_size=0):
+            deserialize_joint_state(sample.payload.to_bytes())
+            self.hello_cbk(sample)
 
     async def task(self):
         with afor.auto_session() as ses:
@@ -53,7 +56,7 @@ class RosNode(MyNode):
 
 
 if __name__ == "__main__":
-    name = "afor + Zenoh"
+    name = f"afor + Zenoh\n(Pickle, {gil_label()})"
     print(name)
     n = RosNode()
     n.run()

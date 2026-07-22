@@ -5,13 +5,14 @@ name = "afor_benchmarks"
 platforms = [ "linux-64" ]
 version = "0.1.0"
 
-[pypi-options]
-no-build-isolation = [ "uvloop" ]
-
 [pypi-dependencies]
 afor_benchmarks = { path = ".", editable = true }
-asyncio_for_robotics = { path = "./../asyncio-for-robotics/", editable = false }
+# asyncio_for_robotics = { path = "./../asyncio-for-robotics/", editable = false }
+asyncio_for_robotics = ">=1.5.0"
 uvloop = { git = "https://github.com/MagicStack/uvloop.git" }
+
+[tasks]
+summary = "python -m afor_benchmarks.summary"
 
 [dependencies]
 setuptools = "<82"
@@ -34,6 +35,23 @@ ros-jazzy-rmw-cyclonedds-cpp = ">=2.2.3,<3"
 ros = "python -m afor_benchmarks.ros2"
 aros = "python -m afor_benchmarks.aros"
 
+## # ROS Lyrical ####
+[feature.lyrical]
+channels = [ "https://prefix.dev/robostack-lyrical" ]
+
+[feature.lyrical.dependencies]
+python = "3.14.*"
+ros-lyrical-ros-core = ">=0.13,<0.14"
+ros-lyrical-desktop = ">=0.13,<0.14"
+ros-lyrical-rmw-zenoh-cpp = ">=0.10.4,<0.11"
+ros-lyrical-rmw-cyclonedds-cpp = ">=4.1,<4.2"
+
+[feature.lyrical.tasks]
+lros = "python -m afor_benchmarks.ros2"
+laros = "python -m afor_benchmarks.aros"
+lasync = "python -m afor_benchmarks.async_node"
+lnat = "python -m afor_benchmarks.native"
+
 ## # Plotting ####
 [feature.plot.dependencies]
 matplotlib = ">=3.10,<4"
@@ -44,27 +62,40 @@ plot-hist = "python -m afor_benchmarks.plot_hist"
 
 ## # Pyzeros ####
 [feature.pyz.dependencies]
-python = "3.13.*"
+python = "3.14.*"
+python-gil = "3.14.*"
 
-# python-freethreading = "3.13.*"
 [feature.pyz.pypi-dependencies]
-pyzeros = { path = "./../pyzeros2/", editable = false }
+# pyzeros = { path = "./../pyzeros2/", editable = false }
+pyzeros = ">=0.1.0"
 
 [feature.pyz.tasks]
-pyz = "python -m afor_benchmarks.pyzeros"
+pyz = { cmd = "python -m afor_benchmarks.pyzeros", env = { AFOR_EXPECT_GIL = "1" } }
+
+## # Pyzeros free-threaded (experimental) ####
+[feature.pyz-ft.dependencies]
+python-freethreading = "3.14.*"
+
+[feature.pyz-ft.pypi-dependencies]
+pyzeros = ">=0.1.0"
+
+[feature.pyz-ft.tasks]
+pyz-ft = { cmd = "python -m afor_benchmarks.pyzeros", env = { PYTHON_GIL = "0", AFOR_EXPECT_GIL = "0" } }
 
 [feature.zenoh.dependencies]
 zenoh = ">=1.7.2,<2"
-python-freethreading = "3.14.*"
+python = "3.14.*"
 
-# python = "3.14.*"
 [feature.zenoh.pypi-dependencies]
 eclipse-zenoh = ">=1.7.2, <2"
 
 [feature.zenoh.tasks]
-zen = "PYTHON_GIL=0 python -m afor_benchmarks.zen"
-azen = "PYTHON_GIL=0 python -m afor_benchmarks.azen"
-nat = "PYTHON_GIL=0 python -m afor_benchmarks.native"
+router = "zenohd -c router.json5"
+zen = { cmd = "python -m afor_benchmarks.zen", env = { AFOR_EXPECT_GIL = "1" } }
+azen = { cmd = "python -m afor_benchmarks.azen", env = { AFOR_EXPECT_GIL = "1" } }
+zen-ft = { cmd = "python -m afor_benchmarks.zen", env = { PYTHON_GIL = "0", AFOR_EXPECT_GIL = "0" } }
+azen-ft = { cmd = "python -m afor_benchmarks.azen", env = { PYTHON_GIL = "0", AFOR_EXPECT_GIL = "0" } }
+nat = "python -m afor_benchmarks.native"
 
 [activation.env]
 RMW_IMPLEMENTATION = "rmw_zenoh_cpp"
@@ -76,6 +107,8 @@ ROS_LOCALHOST_ONLY = ""
 
 [environments]
 default = { features = [ "jazzy" ] }
+lyrical = { features = [ "lyrical" ] }
 zenoh = { features = [ "zenoh" ] }
 pyz = { features = [ "pyz" ] }
+pyz-ft = { features = [ "pyz-ft" ] }
 plot = { features = [ "plot" ] }

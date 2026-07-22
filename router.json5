@@ -734,7 +734,7 @@
       /// A probing procedure for shared memory is performed upon session opening. To enable zenoh to operate
       /// over shared memory (and to not fallback on network mode), shared memory needs to be enabled also on the
       /// subscriber side. By doing so, the probing procedure will succeed and shared memory will operate as expected.
-      enabled: true,
+      enabled: false,
       /// SHM resources initialization mode (default "lazy").
       /// - "lazy": SHM subsystem internals will be initialized lazily upon the first SHM buffer
       /// allocation or reception. This setting provides better startup time and optimizes resource usage,
@@ -745,7 +745,7 @@
       transport_optimization: {
           /// Enables transport optimization for large messages (default `true`).
           /// Implicitly puts large messages into shared memory for transports with SHM-compatible connection.
-          enabled: true,
+          enabled: false,
           /// SHM memory size in bytes used for transport optimization (default `16 * 1024 * 1024`).
           pool_size: 16777216,
           /// Allow optimization for messages equal or larger than this threshold in bytes (default `3072`).
@@ -945,4 +945,3 @@
   //   }
   // },
 }
-

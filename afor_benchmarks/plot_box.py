@@ -28,7 +28,7 @@ def main():
         p99 = np.percentile(periods_us, 99)
         periods_us = periods_us[periods_us <= p99]
         entry = (np.median(periods_us), name, periods_us)
-        if "TE" in name:
+        if "ROS 2" in name:
             ros_entries.append(entry)
         else:
             other_entries.append(entry)
@@ -59,7 +59,7 @@ def main():
         ax.grid(axis="y", alpha=0.3)
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 10))
-    plot_panel(ax1, ros_data, ros_names, "rclpy-based")
+    plot_panel(ax1, ros_data, ros_names, "rclpy-based: Jazzy vs Lyrical")
     plot_panel(ax2, other_data, other_names, "rclpy-free")
 
     plt.tight_layout()

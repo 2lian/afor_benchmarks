@@ -1,4 +1,7 @@
 import json
+import os
+import sys
+import sysconfig
 import time
 from colorama import Fore
 from abc import ABC, abstractmethod
@@ -6,14 +9,35 @@ from pathlib import Path
 
 import numpy as np
 
-BENCH_TIME = 30
+BENCH_TIME = 10
 BENCH_TIME = int(BENCH_TIME * 1e9)
 
 RESULTS_FILE = Path(__file__).parent.parent / "results.json"
 
 
+def gil_label() -> str:
+    """Describe and, when requested, verify this process's GIL state."""
+    free_threaded_build = bool(sysconfig.get_config_var("Py_GIL_DISABLED"))
+    gil_enabled = getattr(sys, "_is_gil_enabled", lambda: True)()
+
+    expected = os.environ.get("AFOR_EXPECT_GIL")
+    if expected is not None and gil_enabled != (expected == "1"):
+        raise RuntimeError(
+            f"Expected GIL enabled={expected == '1'}, got {gil_enabled}. "
+            "The benchmark result would be mislabeled."
+        )
+
+    if not free_threaded_build:
+        return "GIL"
+    if gil_enabled:
+        return "GIL (enabled by extension)"
+    return "no GIL (forced, experimental)"
+
+
 def save_result(name: str, data: dict):
     """Merge one benchmark result into the shared results.json."""
+    if os.environ.get("AFOR_EXPECT_GIL") is not None:
+        gil_label()
     if RESULTS_FILE.exists():
         with open(RESULTS_FILE) as f:
             all_results = json.load(f)
